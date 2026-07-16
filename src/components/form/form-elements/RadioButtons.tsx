@@ -2,15 +2,17 @@
 import React, { useState } from "react";
 import ComponentCard from "../../common/ComponentCard";
 import Radio from "../input/Radio";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function RadioButtons() {
+  const { t } = useLanguage();
   const [selectedValue, setSelectedValue] = useState<string>("option2");
 
   const handleRadioChange = (value: string) => {
     setSelectedValue(value);
   };
   return (
-    <ComponentCard title="Radio Buttons">
+    <ComponentCard title={t("forms.radioButtons.title")}>
       <div className="flex flex-wrap items-center gap-8">
         <Radio
           id="radio1"
@@ -18,7 +20,7 @@ export default function RadioButtons() {
           value="option1"
           checked={selectedValue === "option1"}
           onChange={handleRadioChange}
-          label="Default"
+          label={t("forms.radioButtons.default")}
         />
         <Radio
           id="radio2"
@@ -26,7 +28,7 @@ export default function RadioButtons() {
           value="option2"
           checked={selectedValue === "option2"}
           onChange={handleRadioChange}
-          label="Selected"
+          label={t("forms.radioButtons.selected")}
         />
         <Radio
           id="radio3"
@@ -34,7 +36,7 @@ export default function RadioButtons() {
           value="option3"
           checked={selectedValue === "option3"}
           onChange={handleRadioChange}
-          label="Disabled"
+          label={t("forms.radioButtons.disabled")}
           disabled={true}
         />
       </div>

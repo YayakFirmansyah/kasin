@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface Option {
   value: string;
@@ -15,11 +18,13 @@ interface SelectProps {
 
 const Select: React.FC<SelectProps> = ({
   options,
-  placeholder = "Select an option",
+  placeholder,
   onChange,
   className = "",
   defaultValue = "",
 }) => {
+  const { t } = useLanguage();
+  const resolvedPlaceholder = placeholder ?? t("forms.select.defaultPlaceholder");
   // Manage the selected value
   const [selectedValue, setSelectedValue] = useState<string>(defaultValue);
 
@@ -45,7 +50,7 @@ const Select: React.FC<SelectProps> = ({
         disabled
         className="text-gray-700 dark:bg-gray-900 dark:text-gray-400"
       >
-        {placeholder}
+        {resolvedPlaceholder}
       </option>
       {/* Map over options */}
       {options.map((option) => (

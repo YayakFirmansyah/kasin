@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface Option {
   value: string;
@@ -21,6 +24,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
   onChange,
   disabled = false,
 }) => {
+  const { t } = useLanguage();
   const [selectedOptions, setSelectedOptions] =
     useState<string[]>(defaultSelected);
   const [isOpen, setIsOpen] = useState(false);
@@ -94,10 +98,10 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                   ))
                 ) : (
                   <input
-                    placeholder="Select option"
+                    placeholder={t("forms.multiSelect.optionPlaceholder")}
                     className="w-full h-full p-1 pr-2 text-sm bg-transparent border-0 outline-hidden appearance-none placeholder:text-gray-800 focus:border-0 focus:outline-hidden focus:ring-0 dark:placeholder:text-white/90"
                     readOnly
-                    value="Select option"
+                    value={t("forms.multiSelect.optionPlaceholder")}
                   />
                 )}
               </div>

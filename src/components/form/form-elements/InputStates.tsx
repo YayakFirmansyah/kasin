@@ -3,8 +3,10 @@ import React, { useState } from "react";
 import ComponentCard from "../../common/ComponentCard";
 import Input from "../input/InputField";
 import Label from "../Label";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function InputStates() {
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [error, setError] = useState(false);
 
@@ -23,45 +25,45 @@ export default function InputStates() {
   };
   return (
     <ComponentCard
-      title="Input States"
-      desc="Validation styles for error, success and disabled states on form controls."
+      title={t("forms.inputStates.title")}
+      desc={t("forms.inputStates.desc")}
     >
       <div className="space-y-5 sm:space-y-6">
         {/* Error Input */}
         <div>
-          <Label>Email</Label>
+          <Label>{t("forms.inputStates.email")}</Label>
           <Input
             type="email"
             defaultValue={email}
             error={error}
             onChange={handleEmailChange}
-            placeholder="Enter your email"
-            hint={error ? "This is an invalid email address." : ""}
+            placeholder={t("forms.inputStates.emailPlaceholder")}
+            hint={error ? t("forms.inputStates.invalidEmail") : ""}
           />
         </div>
 
         {/* Success Input */}
         <div>
-          <Label>Email</Label>
+          <Label>{t("forms.inputStates.email")}</Label>
           <Input
             type="email"
             defaultValue={email}
             success={!error}
             onChange={handleEmailChange}
-            placeholder="Enter your email"
-            hint={!error ? "Valid email!" : ""}
+            placeholder={t("forms.inputStates.emailPlaceholder")}
+            hint={!error ? t("forms.inputStates.validEmail") : ""}
           />
         </div>
 
         {/* Disabled Input */}
         <div>
-          <Label>Email</Label>
+          <Label>{t("forms.inputStates.email")}</Label>
           <Input
             type="text"
             defaultValue="disabled@example.com"
             disabled={true}
-            placeholder="Disabled email"
-            hint="This field is disabled."
+            placeholder={t("forms.inputStates.disabledPlaceholder")}
+            hint={t("forms.inputStates.disabledHint")}
           />
         </div>
       </div>

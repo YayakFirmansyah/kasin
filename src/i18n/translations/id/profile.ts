@@ -1,0 +1,26 @@
+import type { profile as ProfileEn } from "../en/profile";
+
+export const profile: typeof ProfileEn = {
+  pageTitle: "Profil",
+  personalInformation: "Informasi Pribadi",
+  editPersonalInfoTitle: "Ubah Informasi Pribadi",
+  editInfoDescription: "Perbarui detail Anda agar profil Anda tetap up-to-date.",
+  socialLinks: "Tautan Sosial",
+  facebook: "Facebook",
+  xcom: "X.com",
+  linkedin: "Linkedin",
+  instagram: "Instagram",
+  firstName: "Nama Depan",
+  lastName: "Nama Belakang",
+  emailAddress: "Alamat Email",
+  emailAddressLower: "Alamat email",
+  phone: "Telepon",
+  bio: "Bio",
+  saveChanges: "Simpan Perubahan",
+  address: "Alamat",
+  editAddressTitle: "Ubah Alamat",
+  country: "Negara",
+  cityState: "Kota/Provinsi",
+  postalCode: "Kode Pos",
+  taxId: "NPWP",
+};

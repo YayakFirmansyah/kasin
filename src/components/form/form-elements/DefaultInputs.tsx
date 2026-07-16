@@ -6,8 +6,10 @@ import Input from '../input/InputField';
 import Select from '../Select';
 import { ChevronDownIcon, EyeCloseIcon, EyeIcon, TimeIcon } from '../../../icons';
 import DatePicker from '@/components/form/date-picker';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function DefaultInputs() {
+  const { t } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
   const options = [
     { value: "marketing", label: "Marketing" },
@@ -18,22 +20,22 @@ export default function DefaultInputs() {
     console.log("Selected value:", value);
   };
   return (
-    <ComponentCard title="Default Inputs">
+    <ComponentCard title={t("forms.defaultInputs.title")}>
       <div className="space-y-6">
         <div>
-          <Label>Input</Label>
+          <Label>{t("forms.defaultInputs.input")}</Label>
           <Input type="text" />
         </div>
         <div>
-          <Label>Input with Placeholder</Label>
-          <Input type="text" placeholder="info@gmail.com" />
+          <Label>{t("forms.defaultInputs.inputWithPlaceholder")}</Label>
+          <Input type="text" placeholder={t("forms.defaultInputs.emailPlaceholder")} />
         </div>
         <div>
-          <Label>Select Input</Label>
+          <Label>{t("forms.defaultInputs.selectInput")}</Label>
           <div className="relative">
             <Select
             options={options}
-            placeholder="Select an option"
+            placeholder={t("forms.defaultInputs.selectPlaceholder")}
             onChange={handleSelectChange}
             className="dark:bg-dark-900"
           />
@@ -43,11 +45,11 @@ export default function DefaultInputs() {
           </div>
         </div>
         <div>
-          <Label>Password Input</Label>
+          <Label>{t("forms.defaultInputs.passwordInput")}</Label>
           <div className="relative">
             <Input
               type={showPassword ? "text" : "password"}
-              placeholder="Enter your password"
+              placeholder={t("forms.defaultInputs.passwordPlaceholder")}
             />
             <button
               onClick={() => setShowPassword(!showPassword)}
@@ -65,8 +67,8 @@ export default function DefaultInputs() {
         <div>
           <DatePicker
             id="date-picker"
-            label="Date Picker Input"
-            placeholder="Select a date"
+            label={t("forms.defaultInputs.datePickerLabel")}
+            placeholder={t("forms.defaultInputs.datePickerPlaceholder")}
             onChange={(dates, currentDateString) => {
               // Handle your logic
               console.log({ dates, currentDateString });
@@ -75,7 +77,7 @@ export default function DefaultInputs() {
         </div>
 
         <div>
-          <Label htmlFor="tm">Time Picker Input</Label>
+          <Label htmlFor="tm">{t("forms.defaultInputs.timePickerLabel")}</Label>
           <div className="relative">
             <Input
               type="time"
@@ -89,11 +91,11 @@ export default function DefaultInputs() {
           </div>
         </div>
         <div>
-          <Label htmlFor="tm">Input with Payment</Label>
+          <Label htmlFor="tm">{t("forms.defaultInputs.paymentLabel")}</Label>
           <div className="relative">
             <Input
               type="text"
-              placeholder="Card number"
+              placeholder={t("forms.defaultInputs.cardNumberPlaceholder")}
               className="pl-[62px]"
             />
             <span className="absolute left-0 top-1/2 flex h-11 w-[46px] -translate-y-1/2 items-center justify-center border-r border-gray-200 dark:border-gray-800">

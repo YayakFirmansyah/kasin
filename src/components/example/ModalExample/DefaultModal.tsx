@@ -5,9 +5,11 @@ import ComponentCard from "../../common/ComponentCard";
 import { Modal } from "../../ui/modal";
 import Button from "../../ui/button/Button";
 import { useModal } from "@/hooks/useModal";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function DefaultModal() {
   const { isOpen, openModal, closeModal } = useModal();
+  const { t } = useLanguage();
   const handleSave = () => {
     // Handle save logic here
     console.log("Saving changes...");
@@ -15,9 +17,9 @@ export default function DefaultModal() {
   };
   return (
     <div>
-      <ComponentCard title="Default Modal">
+      <ComponentCard title={t("uiElements.modals.defaultModalTitle")}>
         <Button size="sm" onClick={openModal}>
-          Open Modal
+          {t("uiElements.modals.openModalButton")}
         </Button>
         <Modal
           isOpen={isOpen}
@@ -25,25 +27,20 @@ export default function DefaultModal() {
           className="max-w-[600px] p-5 lg:p-10"
         >
           <h4 className="font-semibold text-gray-800 mb-7 text-title-sm dark:text-white/90">
-            Modal Heading
+            {t("uiElements.modals.defaultModalHeading")}
           </h4>
           <p className="text-sm leading-6 text-gray-500 dark:text-gray-400">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Pellentesque euismod est quis mauris lacinia pharetra. Sed a ligula
-            ac odio condimentum aliquet a nec nulla. Aliquam bibendum ex sit
-            amet ipsum rutrum feugiat ultrices enim quam.
+            {t("uiElements.modals.defaultModalParagraph1")}
           </p>
           <p className="mt-5 text-sm leading-6 text-gray-500 dark:text-gray-400">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Pellentesque euismod est quis mauris lacinia pharetra. Sed a ligula
-            ac odio.
+            {t("uiElements.modals.defaultModalParagraph2")}
           </p>
           <div className="flex items-center justify-end w-full gap-3 mt-8">
             <Button size="sm" variant="outline" onClick={closeModal}>
-              Close
+              {t("uiElements.modals.closeButton")}
             </Button>
             <Button size="sm" onClick={handleSave}>
-              Save Changes
+              {t("uiElements.modals.saveChangesButton")}
             </Button>
           </div>
         </Modal>

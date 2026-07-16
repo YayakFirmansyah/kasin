@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konfirmasi Akun Kasin</title>
+  </head>
+  <body style="margin:0; padding:0; background-color:#f2f4f7; font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f2f4f7; padding:40px 16px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="max-width:480px; width:100%; background-color:#ffffff; border-radius:16px; overflow:hidden; box-shadow:0 4px 24px rgba(16,24,40,0.08);">
+            <tr>
+              <td style="background-color:#465fff; padding:32px 40px; text-align:center;">
+                <span style="font-size:22px; font-weight:700; color:#ffffff; letter-spacing:0.5px;">Kasin</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:40px 40px 24px 40px;">
+                <h1 style="margin:0 0 12px 0; font-size:20px; font-weight:600; color:#101828;">
+                  Konfirmasi Akun Anda
+                </h1>
+                <p style="margin:0 0 24px 0; font-size:14px; line-height:22px; color:#475467;">
+                  Terima kasih telah mendaftar di Kasin. Klik tombol di bawah ini untuk mengonfirmasi alamat email Anda dan mengaktifkan akun.
+                </p>
+                <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 24px auto;">
+                  <tr>
+                    <td align="center" style="border-radius:8px; background-color:#465fff;">
+                      <a
+                        href="{{ .ConfirmationURL }}"
+                        target="_blank"
+                        style="display:inline-block; padding:12px 32px; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:8px;"
+                      >
+                        Konfirmasi Email
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin:0 0 8px 0; font-size:13px; line-height:20px; color:#667085;">
+                  Atau salin dan tempel tautan berikut ke browser Anda:
+                </p>
+                <p style="margin:0; font-size:13px; line-height:20px; word-break:break-all;">
+                  <a href="{{ .ConfirmationURL }}" style="color:#465fff; text-decoration:none;">{{ .ConfirmationURL }}</a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 40px; border-top:1px solid #eaecf0;">
+                <p style="margin:0; font-size:12px; line-height:18px; color:#98a2b3;">
+                  Jika Anda tidak merasa mendaftar di Kasin, abaikan email ini. Tautan konfirmasi akan kedaluwarsa dalam waktu tertentu demi keamanan akun Anda.
+                </p>
+              </td>
+            </tr>
+          </table>
+          <p style="margin:20px 0 0 0; font-size:12px; color:#98a2b3;">
+            &copy; Kasin &mdash; Aplikasi Pencatatan Uang Kas Kelas
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

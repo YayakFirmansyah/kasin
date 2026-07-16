@@ -1,82 +1,78 @@
+"use client";
+
 import ComponentCard from "@/components/common/ComponentCard";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import Alert from "@/components/ui/alert/Alert";
-import { Metadata } from "next";
+import { useLanguage } from "@/context/LanguageContext";
 import React from "react";
 
-export const metadata: Metadata = {
-  title: "Next.js Alerts | TailAdmin - Next.js Dashboard Template",
-  description:
-    "This is Next.js Alerts page for TailAdmin - Next.js Tailwind CSS Admin Dashboard Template",
-  // other metadata
-};
-
 export default function Alerts() {
+  const { t } = useLanguage();
   return (
     <div>
-      <PageBreadcrumb pageTitle="Alerts" />
+      <PageBreadcrumb pageTitle={t("uiElements.alerts.pageTitle")} />
       <div className="space-y-5 sm:space-y-6">
-        <ComponentCard title="Success Alert">
+        <ComponentCard title={t("uiElements.alerts.successTitle")}>
           <Alert
             variant="success"
-            title="Success Message"
-            message="Be cautious when performing this action."
+            title={t("uiElements.alerts.successMessageTitle")}
+            message={t("uiElements.alerts.message")}
             showLink={true}
             linkHref="/"
-            linkText="Learn more"
+            linkText={t("uiElements.alerts.learnMore")}
           />
           <Alert
             variant="success"
-            title="Success Message"
-            message="Be cautious when performing this action."
+            title={t("uiElements.alerts.successMessageTitle")}
+            message={t("uiElements.alerts.message")}
             showLink={false}
           />
         </ComponentCard>
-        <ComponentCard title="Warning Alert">
+        <ComponentCard title={t("uiElements.alerts.warningTitle")}>
           <Alert
             variant="warning"
-            title="Warning Message"
-            message="Be cautious when performing this action."
+            title={t("uiElements.alerts.warningMessageTitle")}
+            message={t("uiElements.alerts.message")}
             showLink={true}
             linkHref="/"
-            linkText="Learn more"
+            linkText={t("uiElements.alerts.learnMore")}
           />
           <Alert
             variant="warning"
-            title="Warning Message"
-            message="Be cautious when performing this action."
+            title={t("uiElements.alerts.warningMessageTitle")}
+            message={t("uiElements.alerts.message")}
             showLink={false}
           />
         </ComponentCard>{" "}
-        <ComponentCard title="Error Alert">
+        <ComponentCard title={t("uiElements.alerts.errorTitle")}>
           <Alert
             variant="error"
-            title="Error Message"
-            message="Be cautious when performing this action."
+            title={t("uiElements.alerts.errorMessageTitle")}
+            message={t("uiElements.alerts.message")}
             showLink={true}
             linkHref="/"
-            linkText="Learn more"
+            linkText={t("uiElements.alerts.learnMore")}
           />
           <Alert
             variant="error"
-            title="Error Message"
-            message="Be cautious when performing this action."
+            title={t("uiElements.alerts.errorMessageTitle")}
+            message={t("uiElements.alerts.message")}
             showLink={false}
           />
         </ComponentCard>{" "}
-        <ComponentCard title="Info Alert">
+        <ComponentCard title={t("uiElements.alerts.infoTitle")}>
           <Alert
             variant="info"
-            title="Info Message"
-            message="Be cautious when performing this action."
+            title={t("uiElements.alerts.infoMessageTitle")}
+            message={t("uiElements.alerts.message")}
             showLink={true}
             linkHref="/"
-            linkText="Learn more"
+            linkText={t("uiElements.alerts.learnMore")}
           />
           <Alert
             variant="info"
-            title="Info Message"
-            message="Be cautious when performing this action."
+            title={t("uiElements.alerts.infoMessageTitle")}
+            message={t("uiElements.alerts.message")}
             showLink={false}
           />
         </ComponentCard>

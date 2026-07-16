@@ -6,10 +6,12 @@ import Button from "../ui/button/Button";
 import Input from "../form/input/InputField";
 import Label from "../form/Label";
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
 
 
 export default function UserMetaCard() {
   const { isOpen, openModal, closeModal } = useModal();
+  const { t } = useLanguage();
   const handleSave = () => {
     // Handle save logic here
     console.log("Saving changes...");
@@ -132,7 +134,7 @@ export default function UserMetaCard() {
                 fill=""
               />
             </svg>
-            Edit
+            {t("common.edit")}
           </button>
         </div>
       </div>
@@ -140,22 +142,22 @@ export default function UserMetaCard() {
         <div className="no-scrollbar relative w-full max-w-[700px] overflow-y-auto rounded-3xl bg-white p-4 dark:bg-gray-900 lg:p-11">
           <div className="px-2 pr-14">
             <h4 className="mb-2 text-2xl font-semibold text-gray-800 dark:text-white/90">
-              Edit Personal Information
+              {t("profile.editPersonalInfoTitle")}
             </h4>
             <p className="mb-6 text-sm text-gray-500 dark:text-gray-400 lg:mb-7">
-              Update your details to keep your profile up-to-date.
+              {t("profile.editInfoDescription")}
             </p>
           </div>
           <form className="flex flex-col">
             <div className="custom-scrollbar h-[450px] overflow-y-auto px-2 pb-3">
               <div>
                 <h5 className="mb-5 text-lg font-medium text-gray-800 dark:text-white/90 lg:mb-6">
-                  Social Links
+                  {t("profile.socialLinks")}
                 </h5>
 
                 <div className="grid grid-cols-1 gap-x-6 gap-y-5 lg:grid-cols-2">
                   <div>
-                    <Label>Facebook</Label>
+                    <Label>{t("profile.facebook")}</Label>
                     <Input
                       type="text"
                       defaultValue="https://www.facebook.com/PimjoHQ"
@@ -163,12 +165,12 @@ export default function UserMetaCard() {
                   </div>
 
                   <div>
-                    <Label>X.com</Label>
+                    <Label>{t("profile.xcom")}</Label>
                     <Input type="text" defaultValue="https://x.com/PimjoHQ" />
                   </div>
 
                   <div>
-                    <Label>Linkedin</Label>
+                    <Label>{t("profile.linkedin")}</Label>
                     <Input
                       type="text"
                       defaultValue="https://www.linkedin.com/company/pimjo"
@@ -176,7 +178,7 @@ export default function UserMetaCard() {
                   </div>
 
                   <div>
-                    <Label>Instagram</Label>
+                    <Label>{t("profile.instagram")}</Label>
                     <Input
                       type="text"
                       defaultValue="https://instagram.com/PimjoHQ"
@@ -186,32 +188,32 @@ export default function UserMetaCard() {
               </div>
               <div className="mt-7">
                 <h5 className="mb-5 text-lg font-medium text-gray-800 dark:text-white/90 lg:mb-6">
-                  Personal Information
+                  {t("profile.personalInformation")}
                 </h5>
 
                 <div className="grid grid-cols-1 gap-x-6 gap-y-5 lg:grid-cols-2">
                   <div className="col-span-2 lg:col-span-1">
-                    <Label>First Name</Label>
+                    <Label>{t("profile.firstName")}</Label>
                     <Input type="text" defaultValue="Musharof" />
                   </div>
 
                   <div className="col-span-2 lg:col-span-1">
-                    <Label>Last Name</Label>
+                    <Label>{t("profile.lastName")}</Label>
                     <Input type="text" defaultValue="Chowdhury" />
                   </div>
 
                   <div className="col-span-2 lg:col-span-1">
-                    <Label>Email Address</Label>
+                    <Label>{t("profile.emailAddress")}</Label>
                     <Input type="text" defaultValue="randomuser@pimjo.com" />
                   </div>
 
                   <div className="col-span-2 lg:col-span-1">
-                    <Label>Phone</Label>
+                    <Label>{t("profile.phone")}</Label>
                     <Input type="text" defaultValue="+09 363 398 46" />
                   </div>
 
                   <div className="col-span-2">
-                    <Label>Bio</Label>
+                    <Label>{t("profile.bio")}</Label>
                     <Input type="text" defaultValue="Team Manager" />
                   </div>
                 </div>
@@ -219,10 +221,10 @@ export default function UserMetaCard() {
             </div>
             <div className="flex items-center gap-3 px-2 mt-6 lg:justify-end">
               <Button size="sm" variant="outline" onClick={closeModal}>
-                Close
+                {t("common.close")}
               </Button>
               <Button size="sm" onClick={handleSave}>
-                Save Changes
+                {t("profile.saveChanges")}
               </Button>
             </div>
           </form>

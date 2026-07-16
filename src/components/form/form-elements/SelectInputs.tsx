@@ -5,8 +5,10 @@ import Label from "../Label";
 import Select from "../Select";
 import MultiSelect from "../MultiSelect";
 import { ChevronDownIcon } from "@/icons";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function SelectInputs() {
+  const { t } = useLanguage();
   const options = [
     { value: "marketing", label: "Marketing" },
     { value: "template", label: "Template" },
@@ -28,14 +30,14 @@ export default function SelectInputs() {
   ];
 
   return (
-    <ComponentCard title="Select Inputs">
+    <ComponentCard title={t("forms.selectInputs.title")}>
       <div className="space-y-6">
         <div>
-          <Label>Select Input</Label>
+          <Label>{t("forms.selectInputs.selectInput")}</Label>
          <div className="relative">
            <Select
             options={options}
-            placeholder="Select Option"
+            placeholder={t("forms.selectInputs.selectOption")}
             onChange={handleSelectChange}
             className="dark:bg-dark-900"
           />
@@ -46,7 +48,7 @@ export default function SelectInputs() {
         </div>
         <div className="relative">
           <MultiSelect
-            label="Multiple Select Options"
+            label={t("forms.selectInputs.multipleSelect")}
             options={multiOptions}
             defaultSelected={["1", "3"]}
             onChange={(values) => setSelectedValues(values)}

@@ -1,0 +1,25 @@
+import type { common as CommonEn } from "../en/common";
+
+export const common: typeof CommonEn = {
+  save: "Simpan",
+  cancel: "Batal",
+  edit: "Ubah",
+  delete: "Hapus",
+  add: "Tambah",
+  search: "Cari",
+  loading: "Memuat...",
+  close: "Tutup",
+  submit: "Kirim",
+  back: "Kembali",
+  next: "Berikutnya",
+  yes: "Ya",
+  no: "Tidak",
+  actions: "Aksi",
+  status: "Status",
+  name: "Nama",
+  email: "Email",
+  date: "Tanggal",
+  seeAll: "Lihat semua",
+  viewMore: "Lihat lebih",
+  home: "Beranda",
+};

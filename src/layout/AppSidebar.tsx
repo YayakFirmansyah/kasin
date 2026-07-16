@@ -1,9 +1,10 @@
 "use client";
-import React, { useEffect, useRef, useState,useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSidebar } from "../context/SidebarContext";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   BoxCubeIcon,
   CalenderIcon,
@@ -26,77 +27,88 @@ type NavItem = {
   subItems?: { name: string; path: string; pro?: boolean; new?: boolean }[];
 };
 
-const navItems: NavItem[] = [
-  {
-    icon: <GridIcon />,
-    name: "Dashboard",
-    subItems: [{ name: "Ecommerce", path: "/", pro: false }],
-  },
-  {
-    icon: <CalenderIcon />,
-    name: "Calendar",
-    path: "/calendar",
-  },
-  {
-    icon: <UserCircleIcon />,
-    name: "User Profile",
-    path: "/profile",
-  },
-
-  {
-    name: "Forms",
-    icon: <ListIcon />,
-    subItems: [{ name: "Form Elements", path: "/form-elements", pro: false }],
-  },
-  {
-    name: "Tables",
-    icon: <TableIcon />,
-    subItems: [{ name: "Basic Tables", path: "/basic-tables", pro: false }],
-  },
-  {
-    name: "Pages",
-    icon: <PageIcon />,
-    subItems: [
-      { name: "Blank Page", path: "/blank", pro: false },
-      { name: "404 Error", path: "/error-404", pro: false },
-    ],
-  },
-];
-
-const othersItems: NavItem[] = [
-  {
-    icon: <PieChartIcon />,
-    name: "Charts",
-    subItems: [
-      { name: "Line Chart", path: "/line-chart", pro: false },
-      { name: "Bar Chart", path: "/bar-chart", pro: false },
-    ],
-  },
-  {
-    icon: <BoxCubeIcon />,
-    name: "UI Elements",
-    subItems: [
-      { name: "Alerts", path: "/alerts", pro: false },
-      { name: "Avatar", path: "/avatars", pro: false },
-      { name: "Badge", path: "/badge", pro: false },
-      { name: "Buttons", path: "/buttons", pro: false },
-      { name: "Images", path: "/images", pro: false },
-      { name: "Videos", path: "/videos", pro: false },
-    ],
-  },
-  {
-    icon: <PlugInIcon />,
-    name: "Authentication",
-    subItems: [
-      { name: "Sign In", path: "/signin", pro: false },
-      { name: "Sign Up", path: "/signup", pro: false },
-    ],
-  },
-];
-
 const AppSidebar: React.FC = () => {
   const { isExpanded, isMobileOpen, isHovered, setIsHovered } = useSidebar();
   const pathname = usePathname();
+  const { t } = useLanguage();
+
+  const navItems: NavItem[] = useMemo(
+    () => [
+      {
+        icon: <GridIcon />,
+        name: t("layout.navDashboard"),
+        subItems: [{ name: t("layout.navEcommerce"), path: "/", pro: false }],
+      },
+      {
+        icon: <CalenderIcon />,
+        name: t("layout.navCalendar"),
+        path: "/calendar",
+      },
+      {
+        icon: <UserCircleIcon />,
+        name: t("layout.navUserProfile"),
+        path: "/profile",
+      },
+
+      {
+        name: t("layout.navForms"),
+        icon: <ListIcon />,
+        subItems: [
+          { name: t("layout.navFormElements"), path: "/form-elements", pro: false },
+        ],
+      },
+      {
+        name: t("layout.navTables"),
+        icon: <TableIcon />,
+        subItems: [
+          { name: t("layout.navBasicTables"), path: "/basic-tables", pro: false },
+        ],
+      },
+      {
+        name: t("layout.navPages"),
+        icon: <PageIcon />,
+        subItems: [
+          { name: t("layout.navBlankPage"), path: "/blank", pro: false },
+          { name: t("layout.navError404"), path: "/error-404", pro: false },
+        ],
+      },
+    ],
+    [t]
+  );
+
+  const othersItems: NavItem[] = useMemo(
+    () => [
+      {
+        icon: <PieChartIcon />,
+        name: t("layout.navCharts"),
+        subItems: [
+          { name: t("layout.navLineChart"), path: "/line-chart", pro: false },
+          { name: t("layout.navBarChart"), path: "/bar-chart", pro: false },
+        ],
+      },
+      {
+        icon: <BoxCubeIcon />,
+        name: t("layout.navUiElements"),
+        subItems: [
+          { name: t("layout.navAlerts"), path: "/alerts", pro: false },
+          { name: t("layout.navAvatar"), path: "/avatars", pro: false },
+          { name: t("layout.navBadge"), path: "/badge", pro: false },
+          { name: t("layout.navButtons"), path: "/buttons", pro: false },
+          { name: t("layout.navImages"), path: "/images", pro: false },
+          { name: t("layout.navVideos"), path: "/videos", pro: false },
+        ],
+      },
+      {
+        icon: <PlugInIcon />,
+        name: t("layout.navAuthentication"),
+        subItems: [
+          { name: t("layout.navSignIn"), path: "/signin", pro: false },
+          { name: t("layout.navSignUp"), path: "/signup", pro: false },
+        ],
+      },
+    ],
+    [t]
+  );
 
   const renderMenuItems = (
     navItems: NavItem[],
@@ -198,7 +210,7 @@ const AppSidebar: React.FC = () => {
                                 : "menu-dropdown-badge-inactive"
                             } menu-dropdown-badge `}
                           >
-                            new
+                            {t("layout.badgeNew")}
                           </span>
                         )}
                         {subItem.pro && (
@@ -209,7 +221,7 @@ const AppSidebar: React.FC = () => {
                                 : "menu-dropdown-badge-inactive"
                             } menu-dropdown-badge `}
                           >
-                            pro
+                            {t("layout.badgePro")}
                           </span>
                         )}
                       </span>
@@ -348,7 +360,7 @@ const AppSidebar: React.FC = () => {
                 }`}
               >
                 {isExpanded || isHovered || isMobileOpen ? (
-                  "Menu"
+                  t("layout.menuHeading")
                 ) : (
                   <HorizontaLDots />
                 )}
@@ -365,7 +377,7 @@ const AppSidebar: React.FC = () => {
                 }`}
               >
                 {isExpanded || isHovered || isMobileOpen ? (
-                  "Others"
+                  t("layout.othersHeading")
                 ) : (
                   <HorizontaLDots />
                 )}
